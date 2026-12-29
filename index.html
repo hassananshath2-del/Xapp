@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="X" />
+  <title>X</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --card: #121212;
+      --card-2: #1a1a1a;
+      --red: #ff1e1e;
+      --red-dark: #b30000;
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+      --border: #262626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(255, 30, 30, 0.35);
+    }
+
+    .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: 0.5px; }
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 30, 30, 0.14);
+      color: var(--red);
+      border: 1px solid rgba(255, 30, 30, 0.35);
+      font-weight: 600;
+    }
+
+    main { max-width: 520px; margin: 0 auto; padding: 16px; }
+    .tab-view { display: none; animation: fadeIn 0.2s ease; }
+    .tab-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--red); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus { border-color: var(--red); }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-red {
+      width: 100%;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: rgba(255, 30, 30, 0.15);
+      color: var(--red);
+      border: 1px solid rgba(255, 30, 30, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-title { font-size: 14px; font-weight: 700; }
+    .item-meta { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .item-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+    .status-pill {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-pending { background: rgba(255, 30, 30, 0.16); color: var(--red); }
+    .status-done { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .link-label { font-size: 14px; font-weight: 700; }
+    .link-val { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+    .link-arrow { color: var(--red); font-weight: 800; font-size: 16px; }
+
+    .dm-banner {
+      background: linear-gradient(135deg, rgba(255, 30, 30, 0.2), rgba(20, 20, 20, 0.95));
+      border: 1px solid rgba(255, 30, 30, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .dm-banner p { font-size: 13px; color: #f0f0f0; line-height: 1.45; }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 10, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px;
+    }
+
+    .nav-btn.active { color: var(--red); }
+    .nav-icon { font-size: 18px; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">X</div>
+      <h1>X Workspace</h1>
+    </div>
+    <span class="badge">LIVE</span>
+  </header>
+
+  <main>
+    <!-- WORK TAB -->
+    <section id="tab-work" class="tab-view active">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num" id="pendingCount">0</div>
+          <div class="stat-label">Pending Works</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="doneCount">0</div>
+          <div class="stat-label">Completed Works</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Add New Work</h2>
+        <input id="workTitle" type="text" placeholder="Work title (e.g. iPhone X display replacement)" />
+        <textarea id="workDetails" rows="2" placeholder="Work details, notes, or customer info..."></textarea>
+        <select id="workStatus">
+          <option value="pending">Pending</option>
+          <option value="done">Completed</option>
+        </select>
+        <button class="btn-red" onclick="addWork()">+ Save Work</button>
+      </div>
+
+      <div class="card">
+        <h2>Work List</h2>
+        <div id="workList"></div>
+      </div>
+    </section>
+
+    <!-- LINKS TAB -->
+    <section id="tab-links" class="tab-view">
+      <div class="card">
+        <h2>
+          Social Links & Contact
+          <button class="btn-outline" onclick="toggleEditLinks()" id="editLinksBtn">Edit</button>
+        </h2>
+
+        <div id="linksView"></div>
+
+        <div id="linksEdit" style="display:none; margin-top: 8px;">
+          <input id="inInsta" type="text" placeholder="Instagram URL (https://instagram.com/...)" />
+          <input id="inFb" type="text" placeholder="Facebook URL (https://facebook.com/...)" />
+          <input id="inWa" type="text" placeholder="WhatsApp Number (e.g. 919876543210)" />
+          <input id="inPhone" type="text" placeholder="Contact Number (e.g. +91 9876543210)" />
+          <button class="btn-red" onclick="saveLinks()">Save Links</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUGGESTIONS / DM TAB -->
+    <section id="tab-dm" class="tab-view">
+      <div class="dm-banner">
+        <p><strong>Need something?</strong> Post what you have available or what you are looking for. Anyone interested can just send a DM!</p>
+      </div>
+
+      <div class="card">
+        <h2>Post Suggestion / Availability</h2>
+        <input id="dmName" type="text" placeholder="Your name or handle" />
+        <textarea id="dmMsg" rows="3" placeholder="e.g. I have this item available. DM if you need it..."></textarea>
+        <button class="btn-red" onclick="addSuggestion()">Post Update</button>
+      </div>
+
+      <div class="card">
+        <h2>Suggestions & Posts</h2>
+        <div id="dmList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('work', this)">
+      <span class="nav-icon">⚡</span>
+      <span>Works</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('links', this)">
+      <span class="nav-icon">🔗</span>
+      <span>Links</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('dm', this)">
+      <span class="nav-icon">💬</span>
+      <span>Suggest / DM</span>
+    </button>
+  </nav>
+
+  <script>
+    const defaultLinks = {
+      insta: "https://instagram.com/",
+      fb: "https://facebook.com/",
+      wa: "919876543210",
+      phone: "+91 9876543210"
+    };
+
+    let works = JSON.parse(localStorage.getItem("x_works") || "[]");
+    let links = JSON.parse(localStorage.getItem("x_links") || JSON.stringify(defaultLinks));
+    let suggestions = JSON.parse(localStorage.getItem("x_suggestions") || "[]");
+
+    function switchTab(tab, el) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      el.classList.add("active");
+    }
+
+    function renderWorks() {
+      const list = document.getElementById("workList");
+      const pending = works.filter(w => w.status === "pending").length;
+      const done = works.filter(w => w.status === "done").length;
+      document.getElementById("pendingCount").textContent = pending;
+      document.getElementById("doneCount").textContent = done;
+
+      if (!works.length) {
+        list.innerHTML = `<div class="empty">No works added yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = works.map((w, i) => `
+        <div class="item">
+          <div class="item-top">
+            <div class="item-title">${escapeHtml(w.title)}</div>
+            <span class="status-pill ${w.status === 'done' ? 'status-done' : 'status-pending'}">
+              ${w.status === 'done' ? 'Completed' : 'Pending'}
+            </span>
+          </div>
+          ${w.details ? `<div class="item-meta">${escapeHtml(w.details)}</div>` : ""}
+          <div class="item-meta">${w.date}</div>
+          <div class="item-actions">
+            <button class="btn-outline" onclick="toggleWork(${i})">
+              ${w.status === 'done' ? 'Mark Pending' : 'Mark Completed'}
+            </button>
+            <button class="btn-danger" onclick="deleteWork(${i})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addWork() {
+      const title = document.getElementById("workTitle").value.trim();
+      const details = document.getElementById("workDetails").value.trim();
+      const status = document.getElementById("workStatus").value;
+      if (!title) return;
+
+      works.unshift({
+        title,
+        details,
+        status,
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+      });
+      localStorage.setItem("x_works", JSON.stringify(works));
+      document.getElementById("workTitle").value = "";
+      document.getElementById("workDetails").value = "";
+      renderWorks();
+    }
+
+    function toggleWork(i) {
+      works[i].status = works[i].status === "done" ? "pending" : "done";
+      localStorage.setItem("x_works", JSON.stringify(works));
+      renderWorks();
+    }
+
+    function deleteWork(i) {
+      works.splice(i, 1);
+      localStorage.setItem("x_works", JSON.stringify(works));
+      renderWorks();
+    }
+
+    function renderLinks() {
+      const container = document.getElementById("linksView");
+      container.innerHTML = `
+        <a class="link-row" href="${escapeAttr(links.insta)}" target="_blank">
+          <div>
+            <div class="link-label">Instagram</div>
+            <div class="link-val">${escapeHtml(links.insta)}</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-row" href="${escapeAttr(links.fb)}" target="_blank">
+          <div>
+            <div class="link-label">Facebook</div>
+            <div class="link-val">${escapeHtml(links.fb)}</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-row" href="https://wa.me/${escapeAttr(links.wa.replace(/\D/g,''))}" target="_blank">
+          <div>
+            <div class="link-label">WhatsApp</div>
+            <div class="link-val">${escapeHtml(links.wa)}</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a class="link-row" href="tel:${escapeAttr(links.phone)}">
+          <div>
+            <div class="link-label">Phone</div>
+            <div class="link-val">${escapeHtml(links.phone)}</div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      `;
+      document.getElementById("inInsta").value = links.insta;
+      document.getElementById("inFb").value = links.fb;
+      document.getElementById("inWa").value = links.wa;
+      document.getElementById("inPhone").value = links.phone;
+    }
+
+    function toggleEditLinks() {
+      const edit = document.getElementById("linksEdit");
+      const view = document.getElementById("linksView");
+      const btn = document.getElementById("editLinksBtn");
+      const editing = edit.style.display === "block";
+      edit.style.display = editing ? "none" : "block";
+      view.style.display = editing ? "block" : "none";
+      btn.textContent = editing ? "Edit" : "Cancel";
+    }
+
+    function saveLinks() {
+      links = {
+        insta: document.getElementById("inInsta").value.trim() || defaultLinks.insta,
+        fb: document.getElementById("inFb").value.trim() || defaultLinks.fb,
+        wa: document.getElementById("inWa").value.trim() || defaultLinks.wa,
+        phone: document.getElementById("inPhone").value.trim() || defaultLinks.phone
+      };
+      localStorage.setItem("x_links", JSON.stringify(links));
+      toggleEditLinks();
+      renderLinks();
+    }
+
+    function renderSuggestions() {
+      const list = document.getElementById("dmList");
+      if (!suggestions.length) {
+        list.innerHTML = `<div class="empty">No posts yet. Share what you have!</div>`;
+        return;
+      }
+
+      list.innerHTML = suggestions.map((s, i) => `
+        <div class="item">
+          <div class="item-top">
+            <div class="item-title">${escapeHtml(s.name)}</div>
+            <span class="status-pill status-pending">DM Open</span>
+          </div>
+          <div class="item-meta">${escapeHtml(s.msg)}</div>
+          <div class="item-meta">${s.date}</div>
+          <div class="item-actions">
+            <button class="btn-danger" onclick="deleteSuggestion(${i})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addSuggestion() {
+      const name = document.getElementById("dmName").value.trim() || "Anonymous";
+      const msg = document.getElementById("dmMsg").value.trim();
+      if (!msg) return;
+
+      suggestions.unshift({
+        name,
+        msg,
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+      });
+      localStorage.setItem("x_suggestions", JSON.stringify(suggestions));
+      document.getElementById("dmName").value = "";
+      document.getElementById("dmMsg").value = "";
+      renderSuggestions();
+    }
+
+    function deleteSuggestion(i) {
+      suggestions.splice(i, 1);
+      localStorage.setItem("x_suggestions", JSON.stringify(suggestions));
+      renderSuggestions();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+
+    renderWorks();
+    renderLinks();
+    renderSuggestions();
+  </script>
+</body>
+</html>
